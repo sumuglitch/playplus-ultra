@@ -1,0 +1,7 @@
+PASS: 650 mode/control/length cases x 3000 blocks; arithmetic and new mode state tests.
+PASS: 2752512 blocks / 88080384 output samples, bit-identical ECO 0.9 audio and complete voice state
+PASS: 5111808 blocks / 163577856 output samples, bit-identical ECO 1.0 audio and complete voice state
+PASS: 425984 targeted blocks / 13631488 samples (fractional boundaries, jump/grain crossfades, zero gain/rate); 65536 triangle phases
+PASS: 1572864 ART blocks / 50331648 samples match independent scalar reference; 12 distinct signatures
+   text	   data	    bss	    dec	    hex	filename
+  24495	    428	   1168	  26091	   65eb	play.o

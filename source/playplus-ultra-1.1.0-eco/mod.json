@@ -1,0 +1,60 @@
+{
+  "id": "play-dt",
+  "version": "1.1.0",
+  "title": "PLAY+ ULTRA 1.1 ECO ART (26 custom modes)",
+  "category": "Sound",
+  "author": "JohanStache (with Claude); Ultra adaptation",
+  "license": "GPL-2.0-or-later",
+  "description": "Sound-preserving ECO optimization of all 26 custom modes, with specialized interior, stationary and boundary paths. Target performance unverified.",
+  "device": "digitakt-mk1",
+  "os": "1.54",
+  "sources": [
+    "play.c",
+    "glue.s"
+  ],
+  "sites": [
+    {
+      "addr": "0x4005f91c",
+      "stock": "2f027401202f000c",
+      "op": "jmp",
+      "target": "play_fmt_s"
+    },
+    {
+      "addr": "0x4006060a",
+      "stock": "4feffff4202f0014",
+      "op": "jmp",
+      "target": "play_icon_s"
+    },
+    {
+      "addr": "0x401ab6cc",
+      "stock": "00000300",
+      "op": "bytes",
+      "new": "00001d00"
+    }
+  ],
+  "requires": [
+    "core",
+    "machine-pages"
+  ],
+  "resources": {
+    "names": [
+      "ui:PLAY text",
+      "ui:PLAY icon",
+      "param:ONESHOT PLAY=4-29",
+      "ui:ONESHOT LOOP name and text"
+    ],
+    "core": "4.1"
+  },
+  "subscribe": [
+    {
+      "event": "ev_render_voices",
+      "fn": "play_render",
+      "order": 30
+    },
+    {
+      "event": "ev_tick",
+      "fn": "play_tick",
+      "order": 70
+    }
+  ]
+}
